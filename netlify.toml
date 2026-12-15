@@ -1,0 +1,4 @@
+# Netlify build settings. The Next.js runtime is auto-detected; only the
+# Node version is pinned here so it matches .nvmrc and CI.
+[build.environment]
+  NODE_VERSION = "26"
