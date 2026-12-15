@@ -11,6 +11,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Frozen at the last MIT releases; later versions use the PrimeUI
+      # License. See AGENTS.md and issue #8 before changing.
+      - dependency-name: primereact
+      - dependency-name: primeicons
   - package-ecosystem: github-actions
     directory: /
     target-branch: development

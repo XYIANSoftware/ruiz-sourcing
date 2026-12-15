@@ -532,6 +532,7 @@ platform={SocialPlatform.LINKEDIN}
 
 - **Node 26 pinned** for local, CI and Netlify builds (`.nvmrc`, `netlify.toml` `NODE_VERSION`); `engines.node` is `>=24`; `@types/node` moves to `^26`.
 - **In-range dependency updates**: Tailwind 4.1 → 4.3, ESLint 9.33 → 9.39, TypeScript 5.9.2 → 5.9.3, PrimeReact 10.9.7 → 10.9.9 and type packages. `npm audit` is down to one build-time high (`postcss` bundled inside Next 15).
+- **PrimeReact frozen**: `primereact` is pinned to exactly 10.9.9 and `primeicons` to 7.0.0, the last MIT releases, with Dependabot ignore rules. Later versions are under the PrimeUI License (see `AGENTS.md`, issue #8).
 - **License**: the MIT license is replaced with an all-rights-reserved notice. Site photographs, name and likeness, logos and copy are client property.
 - **Docs**: `QUICKSTART.md`, `PROJECT_STRUCTURE.md` and `DEPLOYMENT.md` are merged into one `README.md` with the live URL and a screenshot.
 
