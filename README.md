@@ -18,7 +18,7 @@ A three-page, statically generated site (Home, About, Contact) with a dark amber
 | | |
 |---|---|
 | Framework | Next.js 16.5 (App Router, Turbopack), React 19.3 |
-| Language | TypeScript 6.0, strict (held below 6.1 by `eslint-config-next`) |
+| Language | TypeScript 6.0, strict (`eslint-config-next` requires below 6.1, so not 7 yet) |
 | UI | PrimeReact 10.9.9 and PrimeIcons 7.0.0 (Lara Dark Amber theme; both frozen, see below), PrimeFlex 4 |
 | Styling | Tailwind CSS 4 utilities plus `globals.css` |
 | Runtime | Node 26 (`.nvmrc`); `engines` allows `>=24` |

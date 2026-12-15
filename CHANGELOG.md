@@ -552,7 +552,7 @@ platform={SocialPlatform.LINKEDIN}
 
 - **Next.js 15.5 → 16.5.1** and **React 19.1 → 19.3.1**. Builds now use Turbopack (the Next 16 default). The site has no middleware, async request APIs or custom webpack config, so no source migration was needed.
 - **ESLint 9 → 10** with the native flat `eslint-config-next` 16 config; the `FlatCompat` shim and `@eslint/eslintrc` are removed, and `npm run lint` is now `eslint .` (`next lint` no longer exists in Next 16).
-- **TypeScript 5.9 → 6.0** (`~6.0.3`; `eslint-config-next` does not yet support 6.1 or 7). `tsconfig.json` uses the `react-jsx` runtime as Next 16 requires.
+- **TypeScript 5.9 → 6.0** (`~6.0.3`; `eslint-config-next` requires TypeScript below 6.1, which rules out 7). `tsconfig.json` uses the `react-jsx` runtime as Next 16 requires.
 - `next`, `react` and `react-dom` use caret ranges instead of exact pins.
 - `npm audit` reports 0 vulnerabilities.
 
