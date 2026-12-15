@@ -14,8 +14,8 @@
     "primeflex": "^4.0.0",
     "primeicons": "7.0.0",
     "primereact": "10.9.9",
-    "react": "19.1.10",
-    "react-dom": "19.1.10"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
