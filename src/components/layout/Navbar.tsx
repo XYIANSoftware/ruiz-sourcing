@@ -7,6 +7,30 @@ import { Button } from 'primereact/button'
 import { Sidebar } from 'primereact/sidebar'
 import { NAVIGATION_ITEMS } from '@/constants/navigation'
 
+const CustomMenuIcon = () => (
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    {/* Beer Foam-Colored Menu Bars */}
+    <rect x="10" y="12" width="24" height="3" rx="1.5" fill="#F6C867" /> {/* amber/foam */}
+    <rect x="10" y="22" width="24" height="3" rx="1.5" fill="#F6C867" />
+    <rect x="10" y="32" width="24" height="3" rx="1.5" fill="#F6C867" />
+    {/* Mini Beer Can Icon */}
+    <rect
+      x="38"
+      y="20"
+      width="4"
+      height="8"
+      rx="1"
+      fill="#D4A64F"
+      stroke="#AA7B2B"
+      strokeWidth="0.8"
+    />
+    <circle cx="40" cy="20" r="1" fill="#fff" />
+    {/* Subtle Sparkle (optional aesthetic) */}
+    <circle cx="16" cy="8" r="1.2" fill="#fff" fillOpacity="0.6" />
+    <circle cx="28" cy="38" r="1" fill="#fff" fillOpacity="0.3" />
+  </svg>
+)
+
 export default function Navbar() {
   const router = useRouter()
   const pathname = usePathname()
@@ -55,30 +79,6 @@ export default function Navbar() {
       url: '/contact',
     },
   ]
-
-  const CustomMenuIcon = () => (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* Beer Foam-Colored Menu Bars */}
-      <rect x="10" y="12" width="24" height="3" rx="1.5" fill="#F6C867" /> {/* amber/foam */}
-      <rect x="10" y="22" width="24" height="3" rx="1.5" fill="#F6C867" />
-      <rect x="10" y="32" width="24" height="3" rx="1.5" fill="#F6C867" />
-      {/* Mini Beer Can Icon */}
-      <rect
-        x="38"
-        y="20"
-        width="4"
-        height="8"
-        rx="1"
-        fill="#D4A64F"
-        stroke="#AA7B2B"
-        strokeWidth="0.8"
-      />
-      <circle cx="40" cy="20" r="1" fill="#fff" />
-      {/* Subtle Sparkle (optional aesthetic) */}
-      <circle cx="16" cy="8" r="1.2" fill="#fff" fillOpacity="0.6" />
-      <circle cx="28" cy="38" r="1" fill="#fff" fillOpacity="0.3" />
-    </svg>
-  )
 
   return (
     <>
