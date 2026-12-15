@@ -525,3 +525,23 @@ platform={SocialPlatform.LINKEDIN}
 - **Next.js 15.4.6 → 15.5.29**: clears the critical Next.js advisories (React flight RCE, middleware SSRF, Server Actions source exposure). The 15.4 line has no patched release, so 15.5.29 is the smallest fix. `eslint-config-next` moves with it.
 - **React 19.1.0 → 19.1.10** (patch).
 - **Lockfile refresh** via `npm audit fix` for transitive advisories. `npm audit`: 3 critical / 9 high → 0 critical / 2 high. The two remaining highs (`postcss` bundled inside Next 15, `tar` under the Tailwind build tooling) are build-time only and clear with the Next 16 / Tailwind upgrade.
+
+## [0.8.16] - 2026-12-14
+
+### Changed
+
+- **Node 26 pinned** for local, CI and Netlify builds (`.nvmrc`, `netlify.toml` `NODE_VERSION`); `engines.node` is `>=24`; `@types/node` moves to `^26`.
+- **In-range dependency updates**: Tailwind 4.1 → 4.3, ESLint 9.33 → 9.39, TypeScript 5.9.2 → 5.9.3, PrimeReact 10.9.7 → 10.9.9 and type packages. `npm audit` is down to the build-time `postcss` copy bundled inside Next 15 (one high, plus a moderate on `next` for depending on it).
+- **PrimeReact frozen**: `primereact` is pinned to exactly 10.9.9 and `primeicons` to 7.0.0, the last MIT releases, with Dependabot ignore rules. Later versions are under the PrimeUI License (see `AGENTS.md`, issue #8).
+- **License**: the MIT license is replaced with an all-rights-reserved notice. Site photographs, name and likeness, logos and copy are client property.
+- **Docs**: `QUICKSTART.md`, `PROJECT_STRUCTURE.md` and `DEPLOYMENT.md` are merged into one `README.md` with the live URL and a screenshot.
+
+### Added
+
+- **CI** (`.github/workflows/ci.yml`): lint, typecheck and build on pull requests and pushes to `development` and `production`.
+- **Dependabot** weekly grouped updates for npm and GitHub Actions, and a pull request template.
+- **`npm run typecheck`** script.
+
+### Fixed
+
+- Removed an unused `COMPANY_INFO` import in `Navbar.tsx` (lint warning).

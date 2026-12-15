@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Menubar } from 'primereact/menubar'
 import { Button } from 'primereact/button'
 import { Sidebar } from 'primereact/sidebar'
-import { NAVIGATION_ITEMS, COMPANY_INFO } from '@/constants/navigation'
+import { NAVIGATION_ITEMS } from '@/constants/navigation'
 
 export default function Navbar() {
   const router = useRouter()

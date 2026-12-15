@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Frozen at the last MIT releases; later versions use the PrimeUI
+      # License. See AGENTS.md and issue #8 before changing.
+      - dependency-name: primereact
+      - dependency-name: primeicons
+      # eslint-config-next and typescript-eslint require typescript <6.1.
+      # TypeScript majors are upgraded by hand once they support it.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]

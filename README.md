@@ -1,262 +1,89 @@
-# Ruiz-Sourcing - Procurement Management Web Application
+# ruiz-sourcing
 
-## 🎯 Project Overview
+[![CI](https://github.com/XYIANSoftware/ruiz-sourcing/actions/workflows/ci.yml/badge.svg)](https://github.com/XYIANSoftware/ruiz-sourcing/actions/workflows/ci.yml)
 
-**Ruiz-Sourcing** is a Next.js 15+ web application for Juan Ruiz, a Procurement Manager at Happy Dad Hard Seltzer & Tea. This is a professional, mobile-first web application showcasing procurement expertise and professional networking.
+Personal site for Juan Ruiz, Procurement Manager at Happy Dad Hard Seltzer & Tea.
+A client engagement built and maintained by [XYIAN Software](https://github.com/XYIANSoftware).
 
-## 🏗️ Technical Architecture
+**Live:** <https://juanruiz.work>
 
-### Core Technologies
-- **Next.js 15+ (App Router)** with TypeScript
-- **PrimeReact 10+** for all UI components and theming
-- **PrimeFlex** for responsive layout utilities
-- **Tailwind CSS** for custom styling and animations
-- **TypeScript** for type safety and maintainability
+![Home page of juanruiz.work](docs/screenshot.jpg)
 
-### Project Structure
+## What it is
+
+A three-page, statically generated site (Home, About, Contact) with a dark amber theme, a fixed parallax background and a mobile sidebar menu. There is no backend, no form handling and no environment configuration.
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 15.5 (App Router), React 19.1 |
+| Language | TypeScript 5.9, strict |
+| UI | PrimeReact 10.9.9 and PrimeIcons 7.0.0 (Lara Dark Amber theme; both frozen, see below), PrimeFlex 4 |
+| Styling | Tailwind CSS 4 utilities plus `globals.css` |
+| Runtime | Node 26 (`.nvmrc`); `engines` allows `>=24` |
+| Hosting | Netlify, deployed from git |
+
+Versions follow `package.json`; update this table when they change.
+
+## Quick start
+
+```bash
+git clone https://github.com/XYIANSoftware/ruiz-sourcing.git
+cd ruiz-sourcing
+nvm use
+npm ci
+npm run dev
+```
+
+The dev server runs at <http://localhost:3000>.
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server (Turbopack) |
+| `npm run lint` | ESLint with the Next.js config |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run build` | Production build; all pages are prerendered |
+| `npm run start` | Serve the production build locally |
+
+One optional environment variable: `NEXT_PUBLIC_SITE_URL` overrides the base URL used for Open Graph and canonical metadata. It defaults to `https://juanruiz.work`.
+
+## Project structure
+
 ```
 src/
-├── app/                    # Next.js App Router pages
-│   ├── layout.tsx         # Root layout with PrimeReact provider
-│   ├── page.tsx           # Home page
-│   ├── about/             # About page
-│   └── contact/           # Contact page
-├── components/             # Reusable UI components
-│   ├── common/            # Common UI elements
-│   │   ├── Button.tsx     # Enhanced PrimeReact Button
-│   │   ├── HeroSection.tsx # Hero section component
-│   │   ├── InfoCard.tsx   # Information card component
-│   │   ├── SocialLink.tsx # Social media link component
-│   │   ├── PageHeader.tsx # Page header component
-│   │   ├── WelcomeSection.tsx # Welcome content component
-│   │   ├── HighlightItem.tsx # Highlight item component
-│   │   └── index.ts       # Barrel exports
-│   └── layout/            # Layout components
-│       ├── Navbar.tsx     # Sticky PrimeReact Menubar
-│       ├── Footer.tsx     # Footer component
-│       └── index.ts       # Barrel exports
-├── constants/              # Static data and configuration
-│   └── navigation.ts      # Navigation items and content
-├── types/                  # TypeScript interfaces and enums
-│   └── index.ts           # Type definitions
-└── styles/                 # Global styles
-    └── globals.css        # Global CSS with custom utilities
+├── app/
+│   ├── layout.tsx          # Root layout: fonts, PrimeReact provider, metadata, Navbar/Footer
+│   ├── globals.css         # Parallax background, animations, theme overrides
+│   ├── page.tsx            # Home
+│   ├── about/page.tsx      # About
+│   └── contact/page.tsx    # Contact
+├── components/
+│   ├── common/             # Button, HeroSection, InfoCard, HighlightItem,
+│   │                       # PageHeader, SocialLink, WelcomeSection (barrel: index.ts)
+│   └── layout/             # Navbar (desktop bar + mobile Sidebar), Footer
+├── constants/navigation.ts # Nav items, hero copy, company info
+└── types/index.ts          # Shared interfaces and enums
+public/                     # Client images (hero, avatar, icon, background, OG image)
 ```
 
-## 🎨 Design Philosophy & Best Practices
+## Conventions
 
-### 1. **PrimeReact-First Approach** ⭐ CRITICAL
-- **ALWAYS use PrimeReact components** over custom HTML elements
-- **NEVER create custom buttons** - use PrimeReact Button component
-- **NEVER create custom navigation** - use PrimeReact Menubar, Toolbar, or Menu
-- **NEVER create custom cards** - use PrimeReact Card component
-- **Let PrimeReact handle styling, responsiveness, and accessibility**
+- **PrimeReact first.** Use a PrimeReact component (Button, Card, Menubar, Sidebar) before writing custom markup, and extend it through props rather than re-implementing it.
+- **Enums over magic strings.** Variants, sizes, social platforms and animation delays are enums in `src/types`.
+- **Small, prop-driven components** exported through a barrel `index.ts`.
+- **PrimeReact is frozen on purpose.** `primereact` 10.9.9 and `primeicons` 7.0.0 are the last MIT releases; later versions are under the PrimeUI License and are a different, unstyled library. Do not bump them. See [AGENTS.md](AGENTS.md) and [issue #8](https://github.com/XYIANSoftware/ruiz-sourcing/issues/8).
+- **Versioned changes.** Each change bumps `package.json` and adds a `CHANGELOG.md` entry.
 
-### 2. **Pure Functional Component Architecture** ⭐ CRITICAL
-- **Every component must be pure and reusable**
-- **Create components like `SocialLink`, `HeroSection`, `InfoCard`** for reusability
-- **Use barrel exports (`index.ts`) for clean imports**
-- **Components should accept props for customization**
-- **Example**: `SocialLink` component handles all social platforms with enum-based props
+## Branches, CI and deploy
 
-### 3. **Enum-Based Constants** ⭐ CRITICAL
-- **NEVER use magic strings** like `'linkedin'` or `'primary'`
-- **ALWAYS use TypeScript enums** for type safety
-- **Examples**:
-  ```typescript
-  export enum SocialPlatform {
-    LINKEDIN = 'linkedin',
-    INSTAGRAM = 'instagram',
-    EMAIL = 'email'
-  }
-  
-  export enum ButtonVariant {
-    PRIMARY = 'primary',
-    SECONDARY = 'secondary',
-    OUTLINE = 'outline'
-  }
-  ```
+- `development` is the integration branch. Feature branches (`<type>/<issue>-<slug>`) are cut from it and merged back through a pull request.
+- `production` is what Netlify builds and publishes to juanruiz.work. It changes only through a pull request from `development`; Netlify builds a deploy preview for that pull request, which is the place to check a change before it goes live.
+- CI (`.github/workflows/ci.yml`) runs lint, typecheck and build on every pull request and push to those branches, using the Node version from `.nvmrc`.
+- Dependabot opens weekly grouped pull requests for npm packages and GitHub Actions.
 
-### 4. **Component Props & Interfaces**
-- **Always define proper TypeScript interfaces** for component props
-- **Use optional props with sensible defaults**
-- **Extend PrimeReact component props when needed**:
-  ```typescript
-  interface CustomButtonProps extends Omit<ButtonProps, 'size'> {
-    variant?: ButtonVariant
-    size?: ButtonSize
-    children: React.ReactNode
-  }
-  ```
+Netlify detects Next.js on its own; `netlify.toml` only pins the Node version. To roll back, publish the previous deploy from the Netlify deploys list.
 
-### 5. **Styling Best Practices**
-- **Use PrimeReact theme system** - don't override with custom CSS
-- **Minimal custom styling** - only when absolutely necessary
-- **Use Tailwind CSS utilities** for custom styling needs
-- **Avoid hardcoded colors and opacity values**
-- **Let PrimeReact handle responsive design**
+## License
 
-## 🚫 Common Mistakes to Avoid
-
-### 1. **Don't Mix Styling Approaches**
-- ❌ **WRONG**: Custom `<button>` with PrimeReact theme
-- ✅ **CORRECT**: PrimeReact Button component with theme classes
-- ❌ **WRONG**: Custom `<nav>` with PrimeReact styling
-- ✅ **CORRECT**: PrimeReact Menubar component
-
-### 2. **Don't Hardcode Values**
-- ❌ **WRONG**: `bg-gray-800/50` (hardcoded opacity)
-- ✅ **CORRECT**: Use PrimeReact theme system
-- ❌ **WRONG**: `'linkedin'` (magic string)
-- ✅ **CORRECT**: `SocialPlatform.LINKEDIN` (enum)
-
-### 3. **Don't Create Unnecessary Custom Components**
-- ❌ **WRONG**: Custom button component when PrimeReact Button exists
-- ✅ **CORRECT**: Extend PrimeReact Button with custom variants
-- ❌ **WRONG**: Custom card layout when PrimeReact Card exists
-- ✅ **CORRECT**: Use PrimeReact Card with custom content
-
-## 🎯 Component Guidelines
-
-### Button Component
-- **Extends PrimeReact Button** with custom variants
-- **Uses enum-based props** for type safety
-- **Includes shimmer effects** and custom styling
-- **Maintains PrimeReact's built-in features**
-
-### HeroSection Component
-- **Highly configurable** with optional props
-- **Supports hero images** with Next.js Image optimization
-- **Uses PrimeReact Card** for consistent styling
-- **Responsive design** with proper spacing
-
-### SocialLink Component
-- **Platform-agnostic** design
-- **Enum-based platform detection**
-- **Dynamic styling** based on platform
-- **Reusable across the application**
-
-## 🔧 Development Workflow
-
-### 1. **Component Creation**
-- Create component in appropriate directory
-- Define TypeScript interface for props
-- Use PrimeReact components when possible
-- Export through barrel exports (`index.ts`)
-
-### 2. **Styling Approach**
-- Start with PrimeReact theme
-- Add minimal custom styling if needed
-- Use Tailwind CSS utilities
-- Test responsiveness across devices
-
-### 3. **Testing & Validation**
-- Run `npm run build` to check for errors
-- Ensure no TypeScript errors
-- Verify responsive design
-- Check accessibility features
-
-## 📱 Responsive Design
-
-### Mobile-First Approach
-- **Start with mobile design**
-- **Use PrimeFlex utilities** for responsive layout
-- **Test on various screen sizes**
-- **Ensure touch-friendly interactions**
-
-### Breakpoint Strategy
-- **Mobile**: 320px - 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: 1024px+
-
-## 🎨 Theme & Styling
-
-### PrimeReact Dark Amber Theme
-- **Applied globally** in root layout
-- **Consistent color scheme** throughout
-- **Professional appearance** with amber accents
-- **Dark mode optimized** for readability
-
-### Custom Utilities
-- **Animation delays** for staggered effects
-- **Custom shadows** for depth
-- **Backdrop blur** for modern glass effect
-- **Smooth transitions** for user experience
-
-## 🚀 Deployment
-
-### Netlify Configuration
-- **Public folder** properly configured
-- **Static generation** for optimal performance
-- **Build optimization** for production
-- **URL**: `juan-ruiz.netlify.app`
-
-### Build Process
-- **Clean builds** with no warnings
-- **TypeScript compilation** successful
-- **ESLint validation** passed
-- **Static page generation** optimized
-
-## 📚 Key Learnings & Context
-
-### 1. **Project Setup Lessons**
-- **Use `npx .`** in existing directory to avoid nested folders
-- **Preserve existing files** (README, .gitignore) during setup
-- **Ensure public folder** exists for static assets
-- **Zero warnings/errors** requirement for production
-
-### 2. **Component Architecture Lessons**
-- **Pure functional components** are essential for maintainability
-- **Barrel exports** make imports clean and organized
-- **Reusable components** reduce code duplication
-- **Props-based customization** enables flexibility
-
-### 3. **PrimeReact Integration Lessons**
-- **Theme system** should be used as intended
-- **Built-in components** handle most use cases
-- **Custom styling** should be minimal and purposeful
-- **Responsiveness** is built-in when using PrimeReact properly
-
-### 4. **Type Safety Lessons**
-- **Enums eliminate magic strings** and improve maintainability
-- **Interface definitions** prevent prop errors
-- **TypeScript integration** catches errors at compile time
-- **Proper typing** improves developer experience
-
-## 🔮 Future Development Guidelines
-
-### 1. **Always Ask Before Creating Custom Components**
-- **Is there a PrimeReact equivalent?**
-- **Can we extend an existing PrimeReact component?**
-- **Is this component truly reusable?**
-
-### 2. **Maintain Component Purity**
-- **No side effects** in components
-- **Props-based configuration** only
-- **Consistent interface** across similar components
-
-### 3. **Follow Established Patterns**
-- **Use existing component structure** as template
-- **Maintain enum-based constants** for new features
-- **Follow barrel export pattern** for new components
-
-### 4. **Document Changes**
-- **Update CHANGELOG.md** with version numbers
-- **Commit with descriptive messages** including version
-- **Update README** with new patterns or lessons learned
-
----
-
-## 📝 Author Notes
-
-This README serves as a **living context document** for future development chats. It captures:
-- **Best practices established** during development
-- **Common mistakes to avoid**
-- **Component architecture patterns**
-- **PrimeReact integration lessons**
-- **TypeScript best practices**
-- **Development workflow guidelines**
-
-**Last Updated**: December 19, 2024  
-**Version**: 0.6.0  
-**Author**: Kyle Dilbeck  
+Not open source. Copyright (c) 2025-2026 XYIAN Software, all rights reserved. The photographs, name and likeness, logos and site copy belong to the client. See [LICENSE](LICENSE).
