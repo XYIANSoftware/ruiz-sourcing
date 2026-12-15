@@ -4,7 +4,7 @@ Notes for anyone, human or AI, changing this repository. Setup, structure and co
 
 ## This is a live client site
 
-`juanruiz.work` is deployed by Netlify from the production branch. Page copy, photographs, the client's name and likeness, and logos are client content: do not change them without the client asking. Work lands on `development` through a pull request; CI must be green.
+`juanruiz.work` is deployed by Netlify from the `production` branch. Page copy, photographs, the client's name and likeness, and logos are client content: do not change them without the client asking. Work lands on `development` through a pull request; CI must be green.
 
 ## Frozen dependencies (do not bump)
 

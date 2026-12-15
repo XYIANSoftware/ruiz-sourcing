@@ -1,12 +1,11 @@
 name: CI
 
-# development is the integration branch; production (currently main) is what
-# Netlify deploys. Every push and PR to either must at least build.
+# development is the integration branch; production is what Netlify deploys. Every push and PR to either must at least build.
 on:
   pull_request:
-    branches: [development, production, main]
+    branches: [development, production]
   push:
-    branches: [development, production, main]
+    branches: [development, production]
 
 permissions:
   contents: read

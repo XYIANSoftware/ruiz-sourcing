@@ -538,7 +538,7 @@ platform={SocialPlatform.LINKEDIN}
 
 ### Added
 
-- **CI** (`.github/workflows/ci.yml`): lint, typecheck and build on pull requests and pushes to `development`, `production` and `main`.
+- **CI** (`.github/workflows/ci.yml`): lint, typecheck and build on pull requests and pushes to `development` and `production`.
 - **Dependabot** weekly grouped updates for npm and GitHub Actions, and a pull request template.
 - **`npm run typecheck`** script.
 

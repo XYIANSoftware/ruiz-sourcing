@@ -78,7 +78,7 @@ public/                     # Client images (hero, avatar, icon, background, OG 
 ## Branches, CI and deploy
 
 - `development` is the integration branch. Feature branches (`<type>/<issue>-<slug>`) are cut from it and merged back through a pull request.
-- The production branch is what Netlify builds and publishes to juanruiz.work. It is `main` today.
+- `production` is what Netlify builds and publishes to juanruiz.work. It changes only through a pull request from `development`; Netlify builds a deploy preview for that pull request, which is the place to check a change before it goes live.
 - CI (`.github/workflows/ci.yml`) runs lint, typecheck and build on every pull request and push to those branches, using the Node version from `.nvmrc`.
 - Dependabot opens weekly grouped pull requests for npm packages and GitHub Actions.
 
