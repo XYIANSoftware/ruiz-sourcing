@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "15.5.29",
+    "next": "16.5.1",
     "primeflex": "^4.0.0",
     "primeicons": "7.0.0",
     "primereact": "10.9.9",
