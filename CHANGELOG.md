@@ -517,3 +517,11 @@ platform={SocialPlatform.LINKEDIN}
 ### Changed
 
 - **Desktop navigation**: Removed legacy white Menubar items and moved the amber-styled navigation button group to the left with a briefcase icon. Mobile sidebar remains unchanged.
+
+## [0.8.15] - 2026-12-14
+
+### Security
+
+- **Next.js 15.4.6 → 15.5.29**: clears the critical Next.js advisories (React flight RCE, middleware SSRF, Server Actions source exposure). The 15.4 line has no patched release, so 15.5.29 is the smallest fix. `eslint-config-next` moves with it.
+- **React 19.1.0 → 19.1.10** (patch).
+- **Lockfile refresh** via `npm audit fix` for transitive advisories. `npm audit`: 3 critical / 9 high → 0 critical / 2 high. The two remaining highs (`postcss` bundled inside Next 15, `tar` under the Tailwind build tooling) are build-time only and clear with the Next 16 / Tailwind upgrade.
