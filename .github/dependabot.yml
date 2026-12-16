@@ -16,6 +16,12 @@ updates:
       # License. See AGENTS.md and issue #8 before changing.
       - dependency-name: primereact
       - dependency-name: primeicons
+      # PrimeFlex 4 writes its colour utilities against --p-* variables that
+      # the PrimeReact 10 themes do not define, so text-gray-*, bg-gray-*
+      # and the rest resolve to nothing. Stay on 3.3.1 until PrimeReact moves
+      # (blocked by the licence freeze, issue #8). See issue #14.
+      - dependency-name: primeflex
+        update-types: ["version-update:semver-major"]
       # eslint-config-next and typescript-eslint require typescript <6.1.
       # TypeScript majors are upgraded by hand once they support it.
       - dependency-name: typescript

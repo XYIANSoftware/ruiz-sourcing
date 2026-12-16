@@ -19,7 +19,7 @@ A three-page, statically generated site (Home, About, Contact) with a dark amber
 |---|---|
 | Framework | Next.js 15.5 (App Router), React 19.1 |
 | Language | TypeScript 5.9, strict |
-| UI | PrimeReact 10.9.9 and PrimeIcons 7.0.0 (Lara Dark Amber theme; both frozen, see below), PrimeFlex 4 |
+| UI | PrimeReact 10.9.9 and PrimeIcons 7.0.0 (Lara Dark Amber theme; both frozen, see below), PrimeFlex 3.3.1 (pinned, see below) |
 | Styling | Tailwind CSS 4 utilities plus `globals.css` |
 | Runtime | Node 26 (`.nvmrc`); `engines` allows `>=24` |
 | Hosting | Netlify, deployed from git |
@@ -73,6 +73,7 @@ public/                     # Client images (hero, avatar, icon, background, OG 
 - **Enums over magic strings.** Variants, sizes, social platforms and animation delays are enums in `src/types`.
 - **Small, prop-driven components** exported through a barrel `index.ts`.
 - **PrimeReact is frozen on purpose.** `primereact` 10.9.9 and `primeicons` 7.0.0 are the last MIT releases; later versions are under the PrimeUI License and are a different, unstyled library. Do not bump them. See [AGENTS.md](AGENTS.md) and [issue #8](https://github.com/XYIANSoftware/ruiz-sourcing/issues/8).
+- **PrimeFlex is pinned to 3.3.1.** PrimeFlex 4 colour classes use `--p-*` variables that the PrimeReact 10 themes do not define, so they render nothing. Do not bump it until PrimeReact moves. See [issue #14](https://github.com/XYIANSoftware/ruiz-sourcing/issues/14).
 - **Versioned changes.** Each change bumps `package.json` and adds a `CHANGELOG.md` entry.
 
 ## Branches, CI and deploy
