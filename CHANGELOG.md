@@ -526,6 +526,12 @@ platform={SocialPlatform.LINKEDIN}
 - **React 19.1.0 → 19.1.10** (patch).
 - **Lockfile refresh** via `npm audit fix` for transitive advisories. `npm audit`: 3 critical / 9 high → 0 critical / 2 high. The two remaining highs (`postcss` bundled inside Next 15, `tar` under the Tailwind build tooling) are build-time only and clear with the Next 16 / Tailwind upgrade.
 
+## [0.8.17] - 2026-12-15
+
+### Fixed
+
+- **PrimeFlex pinned to 3.3.1.** PrimeFlex 4 writes its colour utilities against `--p-*` variables that the PrimeReact 10 themes do not define, so `text-gray-100/300/400`, `text-blue-900` and `bg-gray-900` resolved to nothing and grey text rendered white (About subtitle and card descriptions, footer). Dependabot now skips PrimeFlex majors (issue #14).
+
 ## [0.8.16] - 2026-12-14
 
 ### Changed
