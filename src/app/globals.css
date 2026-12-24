@@ -30,69 +30,92 @@
   z-index: -1;
 }
 
-/* Custom animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+/* Motion
+   Everything that moves sits inside this one query, so "reduce motion" gets a still page.
+   Only transform, translate, scale and opacity change. First-screen text never starts
+   invisible: it is readable at once and only settles into place. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      transform: translateY(14px);
+    }
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
   }
-}
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fadeIn 1s ease-out forwards;
-}
-
-/* Alias: explicit "up" variant */
-.animate-fade-in-up {
-  animation: fadeInUp 900ms ease-out forwards;
-}
-
-.animation-delay-200 {
-  animation-delay: 200ms;
-}
-
-.animation-delay-400 {
-  animation-delay: 400ms;
-}
-
-.animation-delay-500 {
-  animation-delay: 500ms;
-}
-
-.animation-delay-600 {
-  animation-delay: 600ms;
-}
-
-.animation-delay-700 {
-  animation-delay: 700ms;
-}
-
-.animation-delay-800 {
-  animation-delay: 800ms;
-}
-
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
+  /* "backwards" holds the start position through the delay, so nothing jumps when it begins */
   .animate-fade-in,
   .animate-fade-in-up {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    animation: rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 50ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 125ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 150ms;
+  }
+
+  .animation-delay-700 {
+    animation-delay: 175ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 200ms;
+  }
+
+  /* Cards fade up as they scroll into view. Browsers without scroll timelines keep the rise above. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+
+  /* Press feedback */
+  .p-button,
+  .menu-toggle {
+    transition: background-color 200ms, color 200ms, border-color 200ms, box-shadow 200ms,
+      translate 200ms ease-out, scale 100ms ease-out;
+  }
+
+  .p-button:active,
+  .menu-toggle:active {
+    scale: 0.97;
+  }
+
+  .lift {
+    transition: translate 250ms ease-out;
+  }
+
+  /* Hover only where there is a real pointer, so a tap does not leave a card raised */
+  @media (hover: hover) {
+    main .p-button:hover {
+      translate: 0 -2px;
+    }
+
+    .lift:hover {
+      translate: 0 -4px;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 }
 
@@ -106,9 +129,7 @@
   backdrop-filter: blur(24px);
 }
 
-/* Enhanced smooth scrolling */
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 80px; /* Account for fixed navbar */
 }
 

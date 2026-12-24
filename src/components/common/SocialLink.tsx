@@ -87,7 +87,7 @@ export default function SocialLink({
 
   return (
     <Card 
-      className={`text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl animate-fade-in ${className}`}
+      className={`text-center lift reveal animate-fade-in ${className}`}
       style={{
         background: 'rgba(17, 24, 39, 0.15)',
         backdropFilter: 'blur(20px)',

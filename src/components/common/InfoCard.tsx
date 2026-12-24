@@ -17,7 +17,7 @@ export default function InfoCard({
 }: InfoCardProps) {
   return (
     <Card
-      className={`transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl animate-fade-in ${animationDelay} ${className}`}
+      className={`lift reveal animate-fade-in ${animationDelay} ${className}`}
       style={{
         background: 'rgba(17, 24, 39, 0.15)',
         backdropFilter: 'blur(20px)',
