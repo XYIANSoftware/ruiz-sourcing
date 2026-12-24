@@ -113,7 +113,7 @@ export default function SocialLink({
         <Button 
           variant={ButtonVariant.PRIMARY}
           size={ButtonSize.MEDIUM}
-          onClick={() => window.open(url, '_blank')}
+          href={url}
           className="w-full flex items-center justify-center gap-2"
         >
           <i className={getActionIcon()}></i>

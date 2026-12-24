@@ -572,3 +572,15 @@ platform={SocialPlatform.LINKEDIN}
 ### Fixed
 
 - **The look visitors already know is kept.** The PrimeFlex 3.3.1 pin in 0.9.1 brought back colour classes that had never rendered on the live site: dark navy button labels, a solid navy footer and grey body text. Those classes (`text-gray-*`, `text-blue-900`, `bg-gray-900`) and the button's inline dark blue are removed, so labels and text take the page's white and the footer stays see-through, as on juanruiz.work today.
+
+## [0.9.3] - 2026-12-23
+
+### Fixed
+
+- **Navigation, "Get In Touch" and the contact buttons are real links.** They were buttons driven by script, so they could not be opened in a new tab, copied or followed by search engines. "Get In Touch" no longer reloads the whole site, and "Send Email" no longer asks for a new tab.
+- **Dead menu icon removed on tablets.** Between 768 and 960 px PrimeReact added its own menu icon, which opened an empty strip.
+- **Canonical and Open Graph addresses.** About and Contact told search engines and link previews that they were the home page; each page now points at itself.
+
+### Known gaps
+
+- The LinkedIn and Instagram buttons (`#`) and the email address (`juan.ruiz@example.com`) in `src/app/contact/page.tsx` are still placeholders until the client supplies the real ones.

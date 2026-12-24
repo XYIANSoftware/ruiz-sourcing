@@ -112,6 +112,11 @@ html {
   scroll-padding-top: 80px; /* Account for fixed navbar */
 }
 
+/* PrimeReact adds its own menu icon below 960px. The bar has no items of its own, so it opened nothing. */
+.p-menubar a.p-menubar-button {
+  display: none;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

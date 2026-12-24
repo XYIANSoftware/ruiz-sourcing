@@ -1,11 +1,11 @@
 'use client'
 
-import { useRouter, usePathname } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Menubar } from 'primereact/menubar'
-import { Button } from 'primereact/button'
 import { Sidebar } from 'primereact/sidebar'
 import { NAVIGATION_ITEMS } from '@/constants/navigation'
+import NavLink from './NavLink'
 
 const CustomMenuIcon = () => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -32,27 +32,18 @@ const CustomMenuIcon = () => (
 )
 
 export default function Navbar() {
-  const router = useRouter()
   const pathname = usePathname()
   const [mobileMenuVisible, setMobileMenuVisible] = useState(false)
-
-  const handleMenuClick = (url: string) => {
-    router.push(url)
-    setMobileMenuVisible(false)
-  }
 
   const start = (
     <div className="hidden md:flex items-center">
       <i className="pi pi-briefcase text-2xl mr-3 text-amber-400"></i>
-      {NAVIGATION_ITEMS.map((item, index) => (
-        <Button
-          key={index}
-          label={item.label}
-          icon={item.icon}
-          className={`mx-1 transition-all duration-300 ${
-            pathname === item.url ? 'p-button-raised p-button-outlined' : 'p-button-text'
-          }`}
-          onClick={() => handleMenuClick(item.url)}
+      {NAVIGATION_ITEMS.map((item) => (
+        <NavLink
+          key={item.url}
+          item={item}
+          active={pathname === item.url}
+          className="mx-1 transition-all duration-300"
         />
       ))}
     </div>
@@ -61,24 +52,6 @@ export default function Navbar() {
   const end = null
 
   // Removed legacy Menubar items to avoid duplicate white menu
-
-  const mobileMenuItems = [
-    {
-      label: 'Home',
-      icon: 'pi pi-home',
-      url: '/',
-    },
-    {
-      label: 'About',
-      icon: 'pi pi-user',
-      url: '/about',
-    },
-    {
-      label: 'Contact',
-      icon: 'pi pi-envelope',
-      url: '/contact',
-    },
-  ]
 
   return (
     <>
@@ -131,20 +104,18 @@ export default function Navbar() {
         <div className="flex flex-col h-full">
           {/* Navigation Items */}
           <div className="flex-1 py-6">
-            {mobileMenuItems.map((item, index) => (
-              <Button
-                key={index}
-                label={item.label}
-                icon={item.icon}
-                className={`w-full mb-3 justify-start p-3 ${
-                  pathname === item.url ? 'p-button-raised p-button-outlined' : 'p-button-text'
-                }`}
+            {NAVIGATION_ITEMS.map((item) => (
+              <NavLink
+                key={item.url}
+                item={item}
+                active={pathname === item.url}
+                className="w-full mb-3 justify-start p-3"
                 style={{
                   background: pathname === item.url ? 'rgba(245, 158, 11, 0.1)' : 'transparent',
                   border: pathname === item.url ? '1px solid rgba(245, 158, 11, 0.3)' : 'none',
                   color: pathname === item.url ? '#f59e0b' : '#d1d5db',
                 }}
-                onClick={() => handleMenuClick(item.url)}
+                onClick={() => setMobileMenuVisible(false)}
               />
             ))}
           </div>
