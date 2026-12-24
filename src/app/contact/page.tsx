@@ -98,7 +98,7 @@ export default function ContactPage() {
                   style={{ textShadow: '0 2px 4px rgba(0, 0, 0, 0.5)' }}>
                 Ready to Collaborate?
               </h2>
-              <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed"
+              <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed"
                  style={{ textShadow: '0 1px 2px rgba(0, 0, 0, 0.5)' }}>
                 I&apos;m always interested in exploring new opportunities and building meaningful partnerships. 
                 Whether you have a specific project in mind or just want to discuss the industry landscape, 

@@ -156,7 +156,7 @@ export default function Navbar() {
                 <i className="pi pi-briefcase text-2xl text-white"></i>
               </div>
               <h3 className="text-lg font-bold text-amber-300 mb-2">Ruiz-Sourcing</h3>
-              <p className="text-sm text-gray-300 leading-relaxed">
+              <p className="text-sm leading-relaxed">
                 Professional procurement management solutions for the beverage industry. Let&apos;s
                 connect and explore opportunities together.
               </p>

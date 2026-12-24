@@ -35,7 +35,7 @@ export default function WelcomeSection({
         {title}
       </h2>
       
-      <p className="text-lg md:text-xl text-gray-100 max-w-4xl mx-auto leading-relaxed"
+      <p className="text-lg md:text-xl max-w-4xl mx-auto leading-relaxed"
          style={{ textShadow: '0 1px 2px rgba(0, 0, 0, 0.5)' }}>
         {text}
       </p>

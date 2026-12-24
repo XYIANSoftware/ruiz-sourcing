@@ -566,3 +566,9 @@ platform={SocialPlatform.LINKEDIN}
 ### Fixed
 
 - **PrimeFlex pinned to 3.3.1.** PrimeFlex 4 writes its colour utilities against `--p-*` variables that the PrimeReact 10 themes do not define, so `text-gray-100/300/400`, `text-blue-900` and `bg-gray-900` resolved to nothing and grey text rendered white (About subtitle and card descriptions, footer). Dependabot now skips PrimeFlex majors (issue #14).
+
+## [0.9.2] - 2026-12-23
+
+### Fixed
+
+- **The look visitors already know is kept.** The PrimeFlex 3.3.1 pin in 0.9.1 brought back colour classes that had never rendered on the live site: dark navy button labels, a solid navy footer and grey body text. Those classes (`text-gray-*`, `text-blue-900`, `bg-gray-900`) and the button's inline dark blue are removed, so labels and text take the page's white and the footer stays see-through, as on juanruiz.work today.

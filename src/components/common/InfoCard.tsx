@@ -34,7 +34,7 @@ export default function InfoCard({
         {title}
       </h3>
       
-      <p className="text-gray-100 text-center leading-relaxed"
+      <p className="text-center leading-relaxed"
          style={{ textShadow: '0 1px 2px rgba(0, 0, 0, 0.5)' }}>
         {content}
       </p>

@@ -16,7 +16,7 @@ export default function PageHeader({
       </h1>
       
       {subtitle && (
-        <p className="text-xl md:text-2xl text-gray-300 font-medium">
+        <p className="text-xl md:text-2xl font-medium">
           {subtitle}
         </p>
       )}
