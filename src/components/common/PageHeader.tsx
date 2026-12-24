@@ -1,3 +1,5 @@
+import { AMBER_TITLE_STYLE } from '@/constants/styles'
+
 interface PageHeaderProps {
   title: string
   subtitle?: string
@@ -11,7 +13,8 @@ export default function PageHeader({
 }: PageHeaderProps) {
   return (
     <div className={`text-center mb-16 animate-fade-in ${className}`}>
-      <h1 className="text-5xl md:text-6xl lg:text-7xl font-black mb-6 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 bg-clip-text text-transparent">
+      <h1 className="text-5xl md:text-6xl lg:text-7xl font-black mb-6"
+          style={AMBER_TITLE_STYLE}>
         {title}
       </h1>
       

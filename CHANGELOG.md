@@ -595,3 +595,9 @@ platform={SocialPlatform.LINKEDIN}
 
 - Delayed text no longer appears, vanishes and fades in again while a page loads.
 - "Reduce motion" now stops every movement on the page, including hover effects and smooth scrolling.
+
+## [0.10.1] - 2026-12-23
+
+### Fixed
+
+- **"About Juan Ruiz" and "Get In Touch" are visible.** The two page titles were transparent text over an amber gradient that Tailwind never generated. They now share the home page name's amber through `AMBER_TITLE_STYLE`.
