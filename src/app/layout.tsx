@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description: "The Man, The Myth, The Legend - Juan",
     type: "profile",
     siteName: "Juan Ruiz",
-    url: siteUrl,
+    url: "./",
     locale: "en_US",
     images: [
       {
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
   },
   alternates: {
-    canonical: "/",
+    canonical: "./", // each page points at itself, not at the home page
   },
 };
 

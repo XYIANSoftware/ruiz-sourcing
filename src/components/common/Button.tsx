@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Button as PrimeButton, ButtonProps } from 'primereact/button'
 import { ButtonVariant, ButtonSize } from '@/types'
 
@@ -5,6 +6,8 @@ interface CustomButtonProps extends Omit<ButtonProps, 'size'> {
   variant?: ButtonVariant
   size?: ButtonSize
   children: React.ReactNode
+  /** Renders a real link with the same look. Pages use the router; anything else is a plain anchor. */
+  href?: string
 }
 
 export default function Button({ 
@@ -13,6 +16,7 @@ export default function Button({
   className = '', 
   children, 
   disabled,
+  href,
   ...props 
 }: CustomButtonProps) {
   const getVariantClasses = () => {
@@ -56,15 +60,28 @@ export default function Button({
 
   const { style: userStyle, ...restProps } = props as { style?: React.CSSProperties }
   
-  return (
-    <PrimeButton
-      className={`${baseClasses} ${getVariantClasses()} ${getSizeClasses()} ${className} group`}
-      disabled={disabled}
-      style={{ ...inlineStyle, ...userStyle }}
-      {...restProps}
-    >
+  const classes = `${baseClasses} ${getVariantClasses()} ${getSizeClasses()} ${className} group`
+  const style = { ...inlineStyle, ...userStyle }
+  const content = (
+    <>
       <span className={shimmerClasses}></span>
       <span className="relative z-10">{children}</span>
+    </>
+  )
+
+  if (href) {
+    const linkClasses = `p-button p-component no-underline ${classes}`
+    if (href.startsWith('/')) {
+      return <Link href={href} className={linkClasses} style={style}>{content}</Link>
+    }
+    // A mail link must stay in this tab: a new tab would be left behind blank.
+    const newTab = href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' }
+    return <a href={href} className={linkClasses} style={style} {...newTab}>{content}</a>
+  }
+
+  return (
+    <PrimeButton className={classes} disabled={disabled} style={style} {...restProps}>
+      {content}
     </PrimeButton>
   )
 } 

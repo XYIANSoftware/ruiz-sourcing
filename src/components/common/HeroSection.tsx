@@ -34,14 +34,6 @@ export default function HeroSection({
   heroImage,
   heroImageAlt = 'Hero Image'
 }: HeroSectionProps) {
-  const handleCtaClick = () => {
-    if (onCtaClick) {
-      onCtaClick()
-    } else if (ctaUrl) {
-      window.location.href = ctaUrl
-    }
-  }
-
   return (
     <div className={`min-h-screen flex items-center justify-center px-4 py-16 ${className}`}>
       <div className="max-w-6xl w-full text-center">
@@ -117,7 +109,8 @@ export default function HeroSection({
               <Button 
                 size={ButtonSize.LARGE}
                 variant={ButtonVariant.PRIMARY}
-                onClick={handleCtaClick}
+                href={onCtaClick ? undefined : ctaUrl}
+                onClick={onCtaClick}
                 className="min-w-[200px] h-16 text-lg"
               >
                 {ctaText}
