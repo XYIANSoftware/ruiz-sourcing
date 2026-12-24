@@ -17,8 +17,8 @@ A three-page, statically generated site (Home, About, Contact) with a dark amber
 
 | | |
 |---|---|
-| Framework | Next.js 15.5 (App Router), React 19.1 |
-| Language | TypeScript 5.9, strict |
+| Framework | Next.js 16.5 (App Router, Turbopack), React 19.3 |
+| Language | TypeScript 6.0, strict (`eslint-config-next` requires below 6.1, so not 7 yet) |
 | UI | PrimeReact 10.9.9 and PrimeIcons 7.0.0 (Lara Dark Amber theme; both frozen, see below), PrimeFlex 3.3.1 (pinned, see below) |
 | Styling | Tailwind CSS 4 utilities plus `globals.css` |
 | Runtime | Node 26 (`.nvmrc`); `engines` allows `>=24` |
@@ -40,8 +40,8 @@ The dev server runs at <http://localhost:3000>.
 
 | Script | What it does |
 |---|---|
-| `npm run dev` | Dev server (Turbopack) |
-| `npm run lint` | ESLint with the Next.js config |
+| `npm run dev` | Dev server |
+| `npm run lint` | ESLint 10 CLI with the Next.js flat config |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run build` | Production build; all pages are prerendered |
 | `npm run start` | Serve the production build locally |

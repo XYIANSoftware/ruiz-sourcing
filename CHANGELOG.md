@@ -526,12 +526,6 @@ platform={SocialPlatform.LINKEDIN}
 - **React 19.1.0 → 19.1.10** (patch).
 - **Lockfile refresh** via `npm audit fix` for transitive advisories. `npm audit`: 3 critical / 9 high → 0 critical / 2 high. The two remaining highs (`postcss` bundled inside Next 15, `tar` under the Tailwind build tooling) are build-time only and clear with the Next 16 / Tailwind upgrade.
 
-## [0.8.17] - 2026-12-15
-
-### Fixed
-
-- **PrimeFlex pinned to 3.3.1.** PrimeFlex 4 writes its colour utilities against `--p-*` variables that the PrimeReact 10 themes do not define, so `text-gray-100/300/400`, `text-blue-900` and `bg-gray-900` resolved to nothing and grey text rendered white (About subtitle and card descriptions, footer). Dependabot now skips PrimeFlex majors (issue #14).
-
 ## [0.8.16] - 2026-12-14
 
 ### Changed
@@ -551,3 +545,24 @@ platform={SocialPlatform.LINKEDIN}
 ### Fixed
 
 - Removed an unused `COMPANY_INFO` import in `Navbar.tsx` (lint warning).
+
+## [0.9.0] - 2026-12-14
+
+### Changed
+
+- **Next.js 15.5 → 16.5.1** and **React 19.1 → 19.3.1**. Builds now use Turbopack (the Next 16 default). The site has no middleware, async request APIs or custom webpack config, so those parts of the upgrade guide needed no change.
+- **ESLint 9 → 10** with the native flat `eslint-config-next` 16 config; the `FlatCompat` shim and `@eslint/eslintrc` are removed, and `npm run lint` is now `eslint .` (`next lint` no longer exists in Next 16).
+- **TypeScript 5.9 → 6.0** (`~6.0.3`; `eslint-config-next` requires TypeScript below 6.1, which rules out 7). `tsconfig.json` uses the `react-jsx` runtime as Next 16 requires.
+- `next`, `react` and `react-dom` use caret ranges instead of exact pins.
+- `npm audit` reports 0 vulnerabilities.
+
+### Fixed
+
+- `Navbar`: the menu icon component was declared inside the render function (flagged by the new `react-hooks/static-components` rule); it is now a module-level component. No visual change.
+- `layout.tsx`: `data-scroll-behavior="smooth"` on `<html>`. Next 16 no longer suspends the global `scroll-behavior: smooth` during route changes unless this attribute is present; without it, page changes scroll to the top with an animation.
+
+## [0.9.1] - 2026-12-23
+
+### Fixed
+
+- **PrimeFlex pinned to 3.3.1.** PrimeFlex 4 writes its colour utilities against `--p-*` variables that the PrimeReact 10 themes do not define, so `text-gray-100/300/400`, `text-blue-900` and `bg-gray-900` resolved to nothing and grey text rendered white (About subtitle and card descriptions, footer). Dependabot now skips PrimeFlex majors (issue #14).
