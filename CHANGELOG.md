@@ -560,3 +560,9 @@ platform={SocialPlatform.LINKEDIN}
 
 - `Navbar`: the menu icon component was declared inside the render function (flagged by the new `react-hooks/static-components` rule); it is now a module-level component. No visual change.
 - `layout.tsx`: `data-scroll-behavior="smooth"` on `<html>`. Next 16 no longer suspends the global `scroll-behavior: smooth` during route changes unless this attribute is present; without it, page changes scroll to the top with an animation.
+
+## [0.9.1] - 2026-12-23
+
+### Fixed
+
+- **PrimeFlex pinned to 3.3.1.** PrimeFlex 4 writes its colour utilities against `--p-*` variables that the PrimeReact 10 themes do not define, so `text-gray-100/300/400`, `text-blue-900` and `bg-gray-900` resolved to nothing and grey text rendered white (About subtitle and card descriptions, footer). Dependabot now skips PrimeFlex majors (issue #14).
