@@ -584,3 +584,14 @@ platform={SocialPlatform.LINKEDIN}
 ### Known gaps
 
 - The LinkedIn and Instagram buttons (`#`) and the email address (`juan.ruiz@example.com`) in `src/app/contact/page.tsx` are still placeholders until the client supplies the real ones.
+
+## [0.10.0] - 2026-12-23
+
+### Added
+
+- **Subtle motion.** Cards fade up as they scroll into view, page headings settle into place, buttons press in, and buttons and cards lift slightly under a mouse. CSS only, no new dependency; only `transform`, `translate`, `scale` and `opacity` move.
+
+### Fixed
+
+- Delayed text no longer appears, vanishes and fades in again while a page loads.
+- "Reduce motion" now stops every movement on the page, including hover effects and smooth scrolling.

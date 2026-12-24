@@ -84,7 +84,7 @@ export default function ContactPage() {
         {/* Contact Info */}
         <div className="py-12" style={{paddingTop:'2rem'}}>
           <Card 
-            className="text-center animate-fade-in-up animation-delay-700"
+            className="text-center reveal animate-fade-in-up animation-delay-700"
             style={{
               background: 'rgba(17, 24, 39, 0.15)',
               backdropFilter: 'blur(20px)',

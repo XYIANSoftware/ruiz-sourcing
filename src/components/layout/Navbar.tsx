@@ -43,7 +43,7 @@ export default function Navbar() {
           key={item.url}
           item={item}
           active={pathname === item.url}
-          className="mx-1 transition-all duration-300"
+          className="mx-1"
         />
       ))}
     </div>
@@ -58,7 +58,7 @@ export default function Navbar() {
       {/* Mobile Menu Button - Custom SVG Icon - At Very Top-Right Edge */}
       <div className="md:hidden fixed z-50" style={{ top: '1rem', right: '1rem' }}>
         <button
-          className="w-12 h-12 rounded-full transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-gray-900"
+          className="menu-toggle w-12 h-12 rounded-full focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-gray-900"
           style={{
             background: 'rgba(245, 158, 11, 0.1)',
             border: '1px solid rgba(245, 158, 11, 0.3)',

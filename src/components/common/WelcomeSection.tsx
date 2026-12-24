@@ -18,7 +18,7 @@ export default function WelcomeSection({
 }: WelcomeSectionProps) {
   return (
     <Card 
-      className={`text-center mb-12 animate-fade-in ${animationDelay} ${className}`}
+      className={`text-center mb-12 reveal animate-fade-in ${animationDelay} ${className}`}
       style={{
         background: 'rgba(17, 24, 39, 0.15)',
         backdropFilter: 'blur(20px)',
