@@ -550,7 +550,7 @@ platform={SocialPlatform.LINKEDIN}
 
 ### Changed
 
-- **Next.js 15.5 → 16.5.1** and **React 19.1 → 19.3.1**. Builds now use Turbopack (the Next 16 default). The site has no middleware, async request APIs or custom webpack config, so no source migration was needed.
+- **Next.js 15.5 → 16.5.1** and **React 19.1 → 19.3.1**. Builds now use Turbopack (the Next 16 default). The site has no middleware, async request APIs or custom webpack config, so those parts of the upgrade guide needed no change.
 - **ESLint 9 → 10** with the native flat `eslint-config-next` 16 config; the `FlatCompat` shim and `@eslint/eslintrc` are removed, and `npm run lint` is now `eslint .` (`next lint` no longer exists in Next 16).
 - **TypeScript 5.9 → 6.0** (`~6.0.3`; `eslint-config-next` requires TypeScript below 6.1, which rules out 7). `tsconfig.json` uses the `react-jsx` runtime as Next 16 requires.
 - `next`, `react` and `react-dom` use caret ranges instead of exact pins.
@@ -559,3 +559,4 @@ platform={SocialPlatform.LINKEDIN}
 ### Fixed
 
 - `Navbar`: the menu icon component was declared inside the render function (flagged by the new `react-hooks/static-components` rule); it is now a module-level component. No visual change.
+- `layout.tsx`: `data-scroll-behavior="smooth"` on `<html>`. Next 16 no longer suspends the global `scroll-behavior: smooth` during route changes unless this attribute is present; without it, page changes scroll to the top with an animation.
