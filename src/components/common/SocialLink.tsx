@@ -105,7 +105,7 @@ export default function SocialLink({
           {label}
         </h3>
         
-        <p className="text-gray-100 mb-6 leading-relaxed"
+        <p className="mb-6 leading-relaxed"
            style={{ textShadow: '0 1px 2px rgba(0, 0, 0, 0.5)' }}>
           {description}
         </p>

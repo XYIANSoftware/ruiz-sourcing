@@ -19,7 +19,7 @@ export default function HighlightItem({
       
       <h4 className="text-lg font-semibold text-amber-300 mb-2">{title}</h4>
       
-      <p className="text-sm text-gray-400 leading-relaxed">
+      <p className="text-sm leading-relaxed">
         {description}
       </p>
     </div>

@@ -105,7 +105,7 @@ export default function HeroSection({
           
           {/* Description */}
           {showDescription && description && (
-            <p className="text-lg md:text-xl text-gray-100 max-w-3xl mx-auto mb-12 leading-relaxed animate-fade-in animation-delay-600"
+            <p className="text-lg md:text-xl max-w-3xl mx-auto mb-12 leading-relaxed animate-fade-in animation-delay-600"
                style={{ textShadow: '0 1px 2px rgba(0, 0, 0, 0.5)' }}>
               {description}
             </p>
