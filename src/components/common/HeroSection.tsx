@@ -1,5 +1,6 @@
 import { Card } from 'primereact/card'
 import { Button } from '@/components/common'
+import { AMBER_TITLE_STYLE } from '@/constants/styles'
 import { ButtonVariant, ButtonSize } from '@/types'
 import Image from 'next/image'
 
@@ -68,14 +69,7 @@ export default function HeroSection({
           
           {/* Hero Title - Juan's Name - Fanciest and Most Prominent */}
           <h1 className="text-6xl md:text-8xl lg:text-9xl font-black mb-6 animate-fade-in"
-              style={{
-                background: 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 25%, #d97706 50%, #f59e0b 75%, #fbbf24 100%)',
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                textShadow: '0 0 30px rgba(245, 158, 11, 0.3)',
-                filter: 'drop-shadow(0 0 20px rgba(245, 158, 11, 0.2))'
-              }}>
+              style={AMBER_TITLE_STYLE}>
             {title}
           </h1>
           
